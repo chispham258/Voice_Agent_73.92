@@ -1,0 +1,10 @@
+pytest
+jiwer
+sacrebleu
+transformers
+openai
+jinja2
+numpy
+soundfile
+scipy
+num2words==0.5.14

@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen3.8-27B-FP8",
+  "tool_parser": "qwen3_coder",
+  "reasoning_parser": "qwen3",
+  "chat_kwargs": {
+    "enable_thinking": true
+  },
+  "max_tokens": 16384,
+  "serve_args": [
+    "--language-model-only",
+    "--max-num-seqs",
+    "8",
+    "--reasoning-config",
+    "{\"reasoning_start_str\": \"<think>\", \"reasoning_end_str\": \"\\n</think>\\n\\n\"}"
+  ],
+  "context": 32768,
+  "output": 16384,
+  "timeout": 300,
+  "read_rules": "configs/read_rules/train-nodev-r0.2.json",
+  "write_policy": "configs/read_rules/write-exempt-nodev-r0.2.json",
+  "write_mode": "both",
+  "optional_hint": true,
+  "calendar": true
+}

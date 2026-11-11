@@ -1,0 +1,22 @@
+{
+  "model": "models/neohorse-sft-v3-avg3",
+  "tool_parser": "qwen3_coder",
+  "reasoning_parser": "qwen3",
+  "chat_kwargs": {
+    "enable_thinking": true
+  },
+  "max_tokens": 1536,
+  "thinking_token_budget": 512,
+  "serve_args": [
+    "--reasoning-config",
+    "{\"reasoning_start_str\": \"<think>\", \"reasoning_end_str\": \"\\n</think>\\n\\n\"}"
+  ],
+  "read_rules": "configs/read_rules/train-full-r0.2.json",
+  "write_policy": "configs/read_rules/write-exempt-nodev-r0.2.json",
+  "write_mode": "both",
+  "optional_hint": true,
+  "calendar": true,
+  "keep_reasoning": true,
+  "deadline_sec": 13.7,
+  "fast_reserve_sec": 3
+}

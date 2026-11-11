@@ -1,0 +1,5 @@
+# .venv-sherpa: ASR inference (scripts/run_asr.py, sherpa-onnx transducer, CPU)
+sherpa-onnx==1.13.8
+soundfile==0.14.0
+numpy
+huggingface_hub

@@ -1,0 +1,2 @@
+# .venv-vllm: LLM serving (scripts/serve_vllm.sh) and scripts/build_sft_data.py (chat template rendering)
+vllm==0.32.0

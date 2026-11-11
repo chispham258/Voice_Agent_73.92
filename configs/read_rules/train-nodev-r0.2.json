@@ -1,0 +1,47 @@
+{
+ "appliances.list": [
+  "type"
+ ],
+ "bill_payment.list_bills": [
+  "type"
+ ],
+ "calendar.list_events": [
+  "date_from",
+  "date_to"
+ ],
+ "chat_ott.read_chat": [
+  "limit"
+ ],
+ "email.list": [
+  "unread_only"
+ ],
+ "flights.search": [
+  "passengers"
+ ],
+ "food_delivery.order_history": [
+  "limit"
+ ],
+ "home_security.list_alerts": [
+  "since"
+ ],
+ "loyalty.list_vouchers": [
+  "merchant"
+ ],
+ "package_tracking.track": [
+  "tracking_id"
+ ],
+ "reminders.list": [
+  "date"
+ ],
+ "smart_home.get_status": [
+  "room",
+  "floor",
+  "type"
+ ],
+ "tasks.list": [
+  "status"
+ ],
+ "tv.guide": [
+  "date"
+ ]
+}

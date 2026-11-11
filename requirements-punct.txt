@@ -1,0 +1,6 @@
+# .venv-punct: punctuation + case restorer (asr_train/punct_train.py, scripts/punct_hyps.py)
+# install torch from https://download.pytorch.org/whl/cu128
+torch==2.8.0
+transformers==5.22.1
+numpy
+soundfile

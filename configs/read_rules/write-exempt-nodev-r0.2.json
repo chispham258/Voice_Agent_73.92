@@ -1,0 +1,11 @@
+{
+ "maps.save_place": [
+  "label"
+ ],
+ "package_tracking.schedule_pickup": [
+  "address"
+ ],
+ "video_meeting.create": [
+  "attendees"
+ ]
+}
