@@ -76,7 +76,7 @@ Chạy từ gốc repo. `GPU=<id>` chọn GPU.
 | 4 | `GPU=0 pipeline/04_asr_hyps.sh` | hyps ASR cho train (ft + stock), `runs/asr-full415/` | ~30 phút |
 | 5 | `GPU=0 pipeline/05_teacher.sh` | `runs/teacher{,415}-{oracle,ft,stock}/` | ~17 giờ (4635 lượt, 8 worker) |
 | 6 | `pipeline/06_sft_data.sh` | `data/sft-full/` (11792 ví dụ), `data/sft-v3/` (3811 bản đổi tên) | ~30 phút, CPU |
-| 7 | `GPU=0 pipeline/07_train.sh` | `models/neohorse-sft-v3-avg3` (7.9 GB bf16) | 15–20 giờ |
+| 7 | `GPU=0 pipeline/07_train.sh` | `models/neohorse-sft-v3-avg3` (8.4 GB bf16) | 15–20 giờ |
 | 8 | `GPU=0 pipeline/08_predict.sh` | `runs/public-v3-avg3/submission.jsonl` | ~1 giờ (634 mẫu tuần tự) |
 
 ### Chi tiết
@@ -99,7 +99,7 @@ Chạy từ gốc repo. `GPU=<id>` chọn GPU.
 ## 5. Docker (chấm offline)
 
 ```bash
-# copy weights vào models/ trước: neohorse-sft-v3-avg3/, gipformer1.5-ft-replay20/onnx/, punct-xlmr/
+# tải weights vào models/ trước (mục 6)
 docker build -f docker/Dockerfile -t lifemate:latest .
 docker run --rm --gpus all --network none -v <split dir>:/data -v <out dir>:/result lifemate:latest
 ```
@@ -109,11 +109,24 @@ Base image `vllm/vllm-openai:v0.32.0` + sherpa-onnx. Entrypoint `docker/predict.
 
 ## 6. Weights
 
-| Weights | Kích thước | Link |
+Hugging Face (private cho tới khi hết cuộc thi): https://huggingface.co/chispham258/Voice_Agent_Lifemate_73.92
+
+| Thư mục HF | Đặt vào | Kích thước |
 |---|---|---|
-| `models/neohorse-sft-v3-avg3` | 7.9 GB | _TODO (HF/Drive)_ |
-| `models/gipformer1.5-ft-replay20/onnx` | 260 MB | _TODO_ |
-| `models/punct-xlmr` | 1.1 GB | _TODO_ |
+| [`llm/`](https://huggingface.co/chispham258/Voice_Agent_Lifemate_73.92/tree/main/llm) | `models/neohorse-sft-v3-avg3` | 8.4 GB |
+| [`asr/`](https://huggingface.co/chispham258/Voice_Agent_Lifemate_73.92/tree/main/asr) | `models/gipformer1.5-ft-replay20/onnx` | 272 MB |
+| [`punct/`](https://huggingface.co/chispham258/Voice_Agent_Lifemate_73.92/tree/main/punct) | `models/punct-xlmr` | 1.1 GB |
+
+```bash
+hf auth login   # repo private: cần token có quyền đọc
+hf download chispham258/Voice_Agent_Lifemate_73.92 --local-dir hfw
+mkdir -p models/gipformer1.5-ft-replay20
+mv hfw/llm models/neohorse-sft-v3-avg3
+mv hfw/asr models/gipformer1.5-ft-replay20/onnx
+mv hfw/punct models/punct-xlmr
+```
+
+Có weights thì bỏ qua được bước 2–7, chạy thẳng bước 8 hoặc Docker.
 
 ## 7. Kết quả và ablation (public LB, 634 mẫu)
 
